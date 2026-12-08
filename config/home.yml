@@ -13,6 +13,7 @@ files:
   - file: { path: .gnupg/gpg-agent.conf }
   - file: { path: .screenrc }
   - file: { path: .tmux.conf }
+  - file: { path: .ssh/config }
   - file: { path: .ssh/id_ecdsa.commons.pub, strategy: copy, mode: '600' }
   - file: { path: .ssh/id_rsa.commons.pub, strategy: copy, mode: '600' }
   - file: { path: .ssh/id_rsa.oracle_cloud.pub, strategy: copy, mode: '600' }
