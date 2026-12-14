@@ -4,7 +4,7 @@ A task has three phases -- ``before`` -> ``run`` -> ``after`` -- and each phase
 comes in two forms: a whole-task hook and a per-project hook (``*_project``,
 which receives one ``Project``). Within a phase the orchestrator calls the
 whole-task hook first, then the per-project hook once for each project
-(main/secure/work). Every hook defaults to an empty implementation, so a task
+(main/work). Every hook defaults to an empty implementation, so a task
 overrides only the few it needs -- e.g. a task that just processes one config
 file per project overrides only ``run_project``.
 """

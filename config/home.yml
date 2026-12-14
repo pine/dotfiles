@@ -41,6 +41,24 @@ files:
       env: main
       name: ssh_prv_key_oracle_cloud
       mode: '600'
+  - infisical:
+      path: .gradle/gradle.properties
+      project_id: 846645d9-9071-4937-acec-fff39e415565
+      env: main
+      name: gradle_properties
+      mode: '600'
+  - infisical:
+      path: .pause
+      project_id: 846645d9-9071-4937-acec-fff39e415565
+      env: main
+      name: pause
+      mode: '600'
+  - infisical:
+      path: .pypirc
+      project_id: 846645d9-9071-4937-acec-fff39e415565
+      env: main
+      name: pypirc
+      mode: '600'
 
 directories:
   - path: .go

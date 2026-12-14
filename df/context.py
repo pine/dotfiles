@@ -26,9 +26,9 @@ def _env_name() -> str:
 class Project:
     """A single source of dotfiles config/resources.
 
-    ``main`` is this repo, ``secure`` is the secured submodule, ``work`` is the
-    corporate dotfiles repo. A project's root always exists on disk, but a given
-    config file inside it may not (tasks skip missing files).
+    ``main`` is this repo, ``work`` is the corporate dotfiles repo. A project's
+    root always exists on disk, but a given config file inside it may not
+    (tasks skip missing files).
     """
 
     name: str
@@ -73,17 +73,15 @@ class Context:
 
 def build_context(
     root: Path,
-    secured_root: Path,
     corporate_root: Path,
     tmp_dir: Path,
 ) -> Context:
     """Construct the Context, deriving the ordered project list.
 
-    Tasks process the projects in this order (main -> secure -> work).
+    Tasks process the projects in this order (main -> work).
     """
     projects = [
         Project(name="main", root=root),
-        Project(name="secure", root=secured_root),
         Project(name="work", root=corporate_root),
     ]
     return Context(

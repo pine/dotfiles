@@ -94,7 +94,6 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="dotfiles.") as tmp:
         ctx = build_context(
             root=root,
-            secured_root=root / "secured",
             corporate_root=CORPORATE_DIR,
             tmp_dir=Path(tmp),
         )

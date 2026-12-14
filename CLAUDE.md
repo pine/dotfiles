@@ -54,9 +54,9 @@ name is an error (exit 2) rather than a silent no-op.
 - `df/tasks/__init__.py` — `PYTHON_TASKS: list[Task]`, the ordered registry.
   Add a task by appending its instance here.
 - `df/context.py` — `Context` (paths/env) and `Project`. A **`Project`** is one
-  source of config/resources: `main` (this repo), `secure` (secured submodule),
-  `work` (corporate repo). Tasks loop over `ctx.projects` and process each
-  project's config independently (they do not merge configs across sources).
+  source of config/resources: `main` (this repo) and `work` (corporate repo).
+  Tasks loop over `ctx.projects` and process each project's config
+  independently (they do not merge configs across sources).
   `Project.config(name, model)` loads a YAML file and validates it against a
   Pydantic model, returning the typed model instance (or `None` when the file
   is missing or empty, both treated as "no config"). `Context` also carries
@@ -134,7 +134,7 @@ error. `op`/`infisical` raise if the command produces empty output, so a
 misconfigured secret reference never overwrites a previously deployed file
 with nothing.
 
-The home task merges files from three sources: this repo, the `secured` submodule, and the corporate dotfiles repo (path defined as `CORPORATE_DIR` in `df/cli.py`).
+The home task merges files from two sources: this repo and the corporate dotfiles repo (path defined as `CORPORATE_DIR` in `df/cli.py`).
 
 ### GPG key import (`df/tasks/gpg.py`)
 
@@ -154,12 +154,6 @@ home task.
 Like the home task, the gpg task processes each project's `config/gpg.yml`
 independently (main and the corporate dotfiles repo each carry their own key
 list; a project with no `config/gpg.yml` is skipped).
-
-### Secured submodule
-
-`secured/` is a private git submodule. See that directory for details.
-
-When making changes related to `secured`, document them within the `secured` submodule itself. Do not let details about `secured` changes leak into commit messages or documentation in this repository.
 
 ### Environment detection
 
