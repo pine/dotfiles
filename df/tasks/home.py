@@ -158,12 +158,18 @@ class HomeTask(Task):
 
         if isinstance(spec, OpSpec):
             print(f"> op read {spec.ref} > ~/{spec.path}")
-            dest.write_bytes(op_read(spec.ref))
+            content = op_read(spec.ref)
+            # Fetch before unlinking so a failed fetch keeps the old file, and
+            # unlink so an old symlink is replaced rather than written through.
+            dest.unlink(missing_ok=True)
+            dest.write_bytes(content)
             if spec.mode is not None:
                 dest.chmod(int(spec.mode, 8))
         elif isinstance(spec, InfisicalSpec):
             print(f"> infisical secrets get {spec.name} --projectId={spec.project_id} --env={spec.env} > ~/{spec.path}")
-            dest.write_bytes(infisical_get(spec.name, spec.project_id, spec.env))
+            content = infisical_get(spec.name, spec.project_id, spec.env)
+            dest.unlink(missing_ok=True)
+            dest.write_bytes(content)
             if spec.mode is not None:
                 dest.chmod(int(spec.mode, 8))
         elif isinstance(spec, FileSpec):
