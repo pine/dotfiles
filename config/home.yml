@@ -14,6 +14,12 @@ files:
   - file: { path: .screenrc }
   - file: { path: .tmux.conf }
   - file: { path: .ssh/config }
+  - infisical:
+      path: .ssh/config-personal
+      project_id: 846645d9-9071-4937-acec-fff39e415565
+      env: main
+      name: ssh_config_personal
+      mode: '600'
   - file: { path: .ssh/id_ecdsa.commons.pub, strategy: copy, mode: '600' }
   - file: { path: .ssh/id_rsa.commons.pub, strategy: copy, mode: '600' }
   - file: { path: .ssh/id_rsa.oracle_cloud.pub, strategy: copy, mode: '600' }
