@@ -170,6 +170,8 @@ casks:
   - { name: skype, state: absent }
   - { name: slack, state: { personal: present, work: absent } }
   - { name: slack-beta, state: absent }
+  # twg (Atlassian TWG CLI)
+  - { name: teamwork-graph-cli, state: { work: present } }
   - { name: temurin@8 }
   - { name: temurin@11 }
   - { name: temurin@17 }
