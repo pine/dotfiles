@@ -4,4 +4,4 @@
 	signingkey = 9F69CCA2DEF16377BAEDDF64E9DB4E782EBE0F76
 
 [core]
-	sshCommand = ssh -i ~/.ssh/id_ecdsa.commons
+	sshCommand = ssh -i ~/.ssh/id_ecdsa_personal -o IdentitiesOnly=yes
