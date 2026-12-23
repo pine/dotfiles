@@ -18,7 +18,7 @@ taps:
 formulae:
   # alphabetical order
   - { name: apache-geode, state: absent }
-  - { name: apktool }
+  - { name: apktool, state: { work: absent, personal: present } }
   - { name: aria2 }
   - { name: automake }
   - { name: autoconf }
@@ -27,23 +27,23 @@ formulae:
   - { name: binutils }
   - { name: caddy }
   - { name: carthage, state: absent }
-  - { name: cf-cli }
+  - { name: cf-cli, state: { work: absent, personal: present } }
   - { name: clang-format }
   - { name: cmake }
-  - { name: composer }
+  - { name: composer, state: { work: absent, personal: present } }
   - { name: coreutils }
   - { name: curl }
   - { name: dart-sdk, state: absent }
   - { name: deno, state: { work: present } }
   - { name: detect-secrets }
-  - { name: dex2jar }
+  - { name: dex2jar, state: { work: absent, personal: present } }
   - { name: dos2unix }
   # - { name: digdag }
   # - { name: elasticsearch }
   - { name: findutils }
   - { name: fish }
-  - { name: flyctl }
-  - { name: fontforge }
+  - { name: flyctl, state: { work: absent, personal: present } }
+  - { name: fontforge, state: { work: absent, personal: present } }
   - { name: fzf }
   - { name: ghkw }
   - { name: gh }
@@ -61,15 +61,15 @@ formulae:
   - { name: hugo, state: absent }
   - { name: imagemagick }
   - { name: infisical }
-  - { name: instantclient-basic }
-  - { name: instantclient-sqlplus }
+  - { name: instantclient-basic, state: { work: absent, personal: present } }
+  - { name: instantclient-sqlplus, state: { work: absent, personal: present } }
   - { name: jpegoptim }
   - { name: jq }
   - { name: jwt-cli }
   - { name: kafka, state: absent }
   - { name: kubectl }
   - { name: kustomize }
-  - { name: lame }
+  - { name: lame, state: { work: absent, personal: present } }
   - { name: lha, state: absent }
   - { name: libmemcached }
   - { name: libxml2 }  # for PHP
@@ -81,14 +81,14 @@ formulae:
   - { name: memcached }
   - { name: mise }
   # - { name: mongodb }
-  - { name: mplayer }
+  - { name: mplayer, state: { work: absent, personal: present } }
   - { name: mysql, state: absent }
   - { name: mysql@5.7, state: absent }
   - { name: mysql@8.0, state: absent }
   - { name: neovim }
   - { name: openssl@3 }
   - { name: optipng }
-  - { name: pidcat }
+  - { name: pidcat, state: { work: absent, personal: present } }
   - { name: pinentry-mac }
   - { name: pkg-config }
   - { name: plantuml }
@@ -102,7 +102,7 @@ formulae:
   - { name: ripgrep }
   # - { name: sbt }
   - { name: sevenzip }
-  - { name: sl }
+  - { name: sl, state: { work: absent, personal: present } }
   - { name: sqlite }
   - { name: tfenv, state: absent }
   - { name: the_silver_searcher }
@@ -125,7 +125,7 @@ casks:
   - { name: 1password-cli, state: { personal: absent, work: present } }
   - { name: adobe-acrobat-reader, state: absent }
   - { name: adoptopenjdk11, state: absent }
-  - { name: android-studio }
+  - { name: android-studio, state: { work: absent, personal: present } }
   - { name: android-file-transfer, state: absent }
   - { name: atom, state: absent }
   - { name: bartender, state: { work: present } }
