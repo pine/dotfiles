@@ -121,8 +121,8 @@ formulae:
 
 casks:
   # alphabetical order
-  - { name: 1password, state: { work: present } }
-  - { name: 1password-cli, state: { work: present } }
+  - { name: 1password, state: { personal: absent, work: present } }
+  - { name: 1password-cli, state: { personal: absent, work: present } }
   - { name: adobe-acrobat-reader, state: absent }
   - { name: adoptopenjdk11, state: absent }
   - { name: android-studio }
@@ -162,7 +162,7 @@ casks:
   # Not pycharm-ce: JetBrains merged Community into a single PyCharm (free
   # unless activated), so Homebrew deprecated that cask and disables it
   # 2026-12-08. https://github.com/Homebrew/homebrew-cask/pull/239992
-  - { name: pycharm }
+  - { name: pycharm, state: { personal: present, work: absent } }
   - { name: qbittorrent, state: { personal: present, work: absent } }
   - { name: rancher, state: absent }
   - { name: rar, state: absent }
