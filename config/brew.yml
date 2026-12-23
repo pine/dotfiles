@@ -18,7 +18,7 @@ formulae:
   # alphabetical order
   - { name: apache-geode, state: absent }
   - { name: apktool, state: { work: absent, personal: present } }
-  - { name: aria2 }
+  - { name: aria2, state: { work: absent, personal: present } }
   - { name: automake }
   - { name: autoconf }
   - { name: bat }
