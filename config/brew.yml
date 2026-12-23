@@ -13,7 +13,6 @@ taps:
   - instantclienttap/instantclient
   - mike-engel/jwt-cli
   - neovim/neovim
-  - kyoshidajp/ghkw
 
 formulae:
   # alphabetical order
@@ -45,7 +44,7 @@ formulae:
   - { name: flyctl, state: { work: absent, personal: present } }
   - { name: fontforge, state: { work: absent, personal: present } }
   - { name: fzf }
-  - { name: ghkw }
+  - { name: ghkw, state: absent }
   - { name: gh }
   - { name: git }
   - { name: git-lfs }
@@ -55,7 +54,7 @@ formulae:
   - { name: golang-migrate }
   - { name: hashicorp/tap/terraform, state: absent }
   - { name: heroku, state: absent }
-  - { name: httpd }
+  - { name: httpd, state: { work: absent, personal: present } }
   - { name: httpie, state: absent }
   - { name: hub, state: absent }
   - { name: hugo, state: absent }
@@ -63,7 +62,7 @@ formulae:
   - { name: infisical }
   - { name: instantclient-basic, state: { work: absent, personal: present } }
   - { name: instantclient-sqlplus, state: { work: absent, personal: present } }
-  - { name: jpegoptim }
+  - { name: jpegoptim, state: { work: absent, personal: present } }
   - { name: jq }
   - { name: jwt-cli }
   - { name: kafka, state: absent }
@@ -71,14 +70,14 @@ formulae:
   - { name: kustomize }
   - { name: lame, state: { work: absent, personal: present } }
   - { name: lha, state: absent }
-  - { name: libmemcached }
+  - { name: libmemcached, state: { work: absent, personal: present } }
   - { name: libxml2 }  # for PHP
   - { name: libxslt }  # for Python's lxml
-  - { name: lua }
-  - { name: lynx }
+  - { name: lua, state: { work: absent, personal: present } }
+  - { name: lynx, state: { work: absent, personal: present } }
   - { name: mas }
   # - { name: mcrypt }  # for PHP
-  - { name: memcached }
+  - { name: memcached, state: { work: absent, personal: present } }
   - { name: mise }
   # - { name: mongodb }
   - { name: mplayer, state: { work: absent, personal: present } }
@@ -87,7 +86,7 @@ formulae:
   - { name: mysql@8.0, state: absent }
   - { name: neovim }
   - { name: openssl@3 }
-  - { name: optipng }
+  - { name: optipng, state: { work: absent, personal: present } }
   - { name: pidcat, state: { work: absent, personal: present } }
   - { name: pinentry-mac }
   - { name: pkg-config }
@@ -108,7 +107,7 @@ formulae:
   - { name: the_silver_searcher }
   - { name: thefuck, state: absent }
   - { name: tmux }
-  - { name: tomcat }
+  - { name: tomcat, state: { work: absent, personal: present } }
   - { name: tree }
   - { name: unar }
   - { name: uv }
@@ -158,7 +157,7 @@ casks:
   - { name: megasync, state: absent }
   - { name: nightingale, state: absent }
   - { name: onedrive, state: absent }
-  - { name: paintbrush }
+  - { name: paintbrush, state: absent }
   # Not pycharm-ce: JetBrains merged Community into a single PyCharm (free
   # unless activated), so Homebrew deprecated that cask and disables it
   # 2026-12-08. https://github.com/Homebrew/homebrew-cask/pull/239992
