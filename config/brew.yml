@@ -85,6 +85,7 @@ formulae:
   - { name: mysql@5.7, state: absent }
   - { name: mysql@8.0, state: absent }
   - { name: neovim }
+  - { name: oci-cli, state: { personal: present } }
   - { name: openssl@3 }
   - { name: optipng, state: { work: absent, personal: present } }
   - { name: pidcat, state: { work: absent, personal: present } }
