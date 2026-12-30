@@ -70,10 +70,18 @@ name is an error (exit 2) rather than a silent no-op.
   backend: `onepassword.py` (`op_read(ref)`) and `infisical.py`
   (`infisical_get(name, project_id, env)`). Each returns raw bytes and raises
   `RuntimeError` on empty output; callers own writing/piping the bytes
-  wherever they need to go. When `infisical secrets get` fails because the user
-  is not logged in, `infisical_get` launches `infisical login` interactively and
-  then retries; failures for any other reason (e.g. a wrong project_id) are
-  surfaced without launching login.
+  wherever they need to go. `infisical_get` fetches with
+  `infisical secrets get -o json` and accepts the output only if all of stdout
+  parses as JSON holding exactly the requested secret, returning the value as
+  stored (no newline added). This strict parse is what keeps stray output out of
+  deployed files: when the CLI finds its session expired it auto-runs
+  `infisical login` as a child that inherits stdout, so login messages land
+  ahead of the secret; such output fails the parse and the fetch is retried
+  once. Before fetching, `infisical_get` checks the login state and launches
+  `infisical login` interactively when not logged in (so the prompts stay
+  visible); if the fetch still fails because the user is not logged in it logs
+  in and retries, while failures for any other reason (e.g. a wrong project_id)
+  are surfaced without launching login.
 
 Config schemas are Pydantic models (`extra="forbid"`, so unknown keys are
 rejected as typos) defined alongside the task that reads them.
