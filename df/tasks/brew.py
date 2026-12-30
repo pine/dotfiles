@@ -199,7 +199,7 @@ class BrewTask(Task):
             return
         print("no")
         print(f"Installing {pkg.name} ...")
-        subprocess.run(["brew", "install", pkg.name, f"--{repository}"], check=True)
+        subprocess.run(["brew", "install", "--no-ask", pkg.name, f"--{repository}"], check=True)
         cache.add(pkg.name)
 
     def _process_uninstall(self, ctx: Context, pkg: BrewPkg, repository: Literal["formula", "cask"]) -> None:
