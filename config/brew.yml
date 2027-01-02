@@ -3,16 +3,7 @@ options:
   upgrade: true
 
 # Homebrew taps
-taps:
-  - adoptopenjdk/openjdk
-  - alehouse/unofficial
-  - carlocab/personal
-  - cloudfoundry/tap
-  - hashicorp/tap
-  - heroku/brew
-  - instantclienttap/instantclient
-  - mike-engel/jwt-cli
-  - neovim/neovim
+taps: []
 
 formulae:
   # alphabetical order
@@ -26,7 +17,6 @@ formulae:
   - { name: binutils }
   - { name: caddy }
   - { name: carthage, state: absent }
-  - { name: cf-cli, state: { work: absent, personal: present } }
   - { name: clang-format }
   - { name: cmake }
   - { name: composer, state: { work: absent, personal: present } }
@@ -44,7 +34,6 @@ formulae:
   - { name: flyctl, state: { work: absent, personal: present } }
   - { name: fontforge, state: { work: absent, personal: present } }
   - { name: fzf }
-  - { name: ghkw, state: absent }
   - { name: gh }
   - { name: git }
   - { name: git-lfs }
@@ -52,7 +41,6 @@ formulae:
   - { name: gnu-sed }
   - { name: go }
   - { name: golang-migrate }
-  - { name: hashicorp/tap/terraform, state: absent }
   - { name: heroku, state: absent }
   - { name: httpd, state: { work: absent, personal: present } }
   - { name: httpie, state: absent }
@@ -60,8 +48,6 @@ formulae:
   - { name: hugo, state: absent }
   - { name: imagemagick }
   - { name: infisical }
-  - { name: instantclient-basic, state: { work: absent, personal: present } }
-  - { name: instantclient-sqlplus, state: { work: absent, personal: present } }
   - { name: jpegoptim, state: { work: absent, personal: present } }
   - { name: jq }
   - { name: jwt-cli }
@@ -124,7 +110,6 @@ casks:
   - { name: 1password, state: { personal: absent, work: present } }
   - { name: 1password-cli, state: { personal: absent, work: present } }
   - { name: adobe-acrobat-reader, state: absent }
-  - { name: adoptopenjdk11, state: absent }
   - { name: android-studio, state: { work: absent, personal: present } }
   - { name: android-file-transfer, state: absent }
   - { name: atom, state: absent }
